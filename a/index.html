@@ -7,7 +7,18 @@
 :root{--bg:#0D1015;--pn:#151A21;--ln:#252C36;--tx:#E7ECF2;--mu:#8592A3;--ac:#5CE1E6;--ok:#3DDC84;--ng:#FFB020;--m:"JetBrains Mono",monospace}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.6 "Noto Sans JP",sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-.app{display:grid;grid-template-columns:300px 1fr 440px;height:100vh}
+.app{display:grid;grid-template-columns:300px 1fr 440px;height:calc(100vh - 56px)}
+/* 番組タブ */
+.bar{display:flex;height:56px;border-bottom:1px solid var(--ln);background:#090B0F}
+.brand{width:300px;flex:none;display:flex;align-items:center;padding:0 20px;border-right:1px solid var(--ln);font:700 14px "Noto Sans JP";white-space:nowrap}
+.shows{display:flex;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:grid;grid-template-columns:auto 1fr;align-content:center;justify-items:start;gap:5px 8px;padding:0 18px;border-right:1px solid var(--ln);white-space:nowrap;color:var(--mu);position:relative}
+.tab:hover{color:var(--tx)}.tab.on{color:var(--tx);background:var(--bg)}.tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ac)}
+.tab-n{grid-column:1/-1;font-weight:700;font-size:13px;line-height:1}
+.tab-c{font:700 12px/1 var(--m);min-width:20px;text-align:center;padding:3px 5px;border-radius:4px;background:var(--ln);color:var(--tx)}
+.tab-w,.tab-ok{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--m)}.tab-w{color:var(--ng)}.tab-ok{color:var(--ok)}
+.tab-w::before,.tab-ok::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.tab:disabled{cursor:default;color:#4B5563}.tab:disabled .tab-c{background:transparent;color:#4B5563;border:1px solid var(--ln)}
 .col{overflow:auto;border-right:1px solid var(--ln)}
 .lbl{font:600 12px/1 var(--m);letter-spacing:.14em;color:var(--mu);text-transform:uppercase}
 /* 左: 一覧 */
@@ -69,8 +80,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .popi{display:inline-flex;align-items:center;gap:2px;vertical-align:2px;margin:0 6px 0 2px;background:var(--ng);color:var(--bg);border-radius:4px;padding:1px 2px 1px 8px;font:700 12px/1.6 var(--m)}
 .popi b{margin-right:4px}.popi button{width:24px;height:22px;border-radius:3px;font-weight:700}.popi button:hover,.popi button:focus-visible{background:#0D101526;outline:0}
 .back{display:none}
-@media (max-width:1180px){.app{grid-template-columns:260px 1fr}.txcol{grid-column:2}.app{height:auto}.col{overflow:visible}}
+@media (max-width:1180px){.brand{width:260px}.app{grid-template-columns:260px 1fr}.txcol{grid-column:2}.app{height:auto}.col{overflow:visible}}
 @media (max-width:760px){
+ .bar{height:auto;flex-direction:column}.brand{width:auto;border:0;padding:14px 16px 6px}.tab{padding:10px 14px}body[data-view=detail] .bar{display:none}
  .app{display:flex;flex-direction:column}.col{border:0}body[data-view=detail] .main{display:contents}.main>*{margin-left:16px;margin-right:16px}.tr{gap:6px}
  body[data-view=list] .main,body[data-view=list] .txcol{display:none}
  body[data-view=detail] .side{display:none}
@@ -82,9 +94,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
  .popi-add{opacity:1}.popi button{width:30px;height:28px}
 }
 </style></head><body>
+<header class="bar"><div class="brand">公開待ち音源コックピット</div><nav class="shows" data-tabs></nav></header>
 <div class="app">
  <aside class="col side">
-  <div class="side-h"><div class="lbl">On-air queue</div><h1>公開待ち音源コックピット</h1></div>
+  <div class="side-h"><div class="lbl">On-air queue</div><h1 data-f="show"></h1></div>
   <div class="sum"><div class="n1"><span class="lbl">要確認</span><b data-f="todo"></b></div><div class="n2"><span class="lbl">準備完了</span><b data-f="readyn"></b></div></div>
   <nav data-list></nav>
  </aside>

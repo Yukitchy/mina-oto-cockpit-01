@@ -7,7 +7,14 @@
 :root{--k:#0F0F10;--mu:#71717A;--ln:#E4E4E7;--rd:#E10600;--gn:#00A651;--c:"Barlow Condensed",sans-serif}
 body{margin:0;background:#fff;color:var(--k);font:14px/1.6 "Noto Sans JP",sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-.app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:320px 1fr;min-height:calc(100vh - 52px)}
+.series{display:flex;background:var(--k);color:#A1A1AA;border-bottom:1px solid #27272A;overflow-x:auto;scrollbar-width:none}
+.series::before{content:"SERIES";flex:none;width:320px;box-sizing:border-box;display:flex;align-items:center;padding:0 20px;font:700 13px var(--c);letter-spacing:.2em;border-right:1px solid #27272A}
+.tab{flex:none;display:grid;grid-template-columns:auto 1fr;align-content:center;justify-items:start;align-items:center;gap:3px 8px;height:52px;padding:0 18px;white-space:nowrap;position:relative}
+.tab:hover{color:#fff}.tab.on{color:#fff}.tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:var(--rd)}
+.tab-n{grid-column:1/-1;font-weight:700;font-size:12px;line-height:1.2}.tab-c{font:800 18px/1 var(--c);color:#fff}
+.tab-w,.tab-ok{justify-self:start;font:800 12px/1 var(--c);letter-spacing:.1em;padding:3px 5px;color:#fff}.tab-w{background:var(--rd)}.tab-ok{background:var(--gn)}
+.tab:disabled{cursor:default;color:#52525B}.tab:disabled .tab-c{color:#52525B}
 /* タイミングタワー */
 .tower{background:var(--k);color:#fff;padding:0 0 30px}
 .tw-h{padding:22px 20px 16px;border-bottom:4px solid var(--rd)}
@@ -63,6 +70,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .back{display:none}
 @media (max-width:1100px){.grid{grid-template-columns:1fr 1fr}.grid>:first-child{grid-column:1/-1}}
 @media (max-width:760px){
+ .series::before{display:none}.tab{height:46px;padding:0 14px}body[data-view=detail] .series{display:none}
  .app{display:block}.tower{padding:0}
  body[data-view=detail] .tower{display:none}body[data-view=list] .main{display:none}
  .main{padding:0 16px 60px}.back{display:block;font:800 14px var(--c);letter-spacing:.14em;padding:14px 0 0}
@@ -75,6 +83,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
  .popi button{width:32px;height:28px}
 }
 </style></head><body>
+<nav class="series" data-tabs></nav>
 <div class="app">
  <aside class="tower">
   <div class="tw-h"><small>STARTING GRID · 要確認 <span data-f="todo"></span></small><h1>公開待ち音源コックピット</h1></div>
@@ -101,7 +110,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 </div>
 <script>
 const left=d=>{let s=Math.max(0,(new Date(d)-Date.now())/1000);const D=Math.floor(s/86400);s%=86400;const p=n=>String(Math.floor(n)).padStart(2,'0');return{D,hms:p(s/3600)+':'+p(s/60%60)+':'+p(s%60)}};
-window.TPL={item:(e,i,on)=>{const l=left(e.date),ok=TPL.badge(e).includes('ok');return`<button class="ep${on?' on':''}" data-ep="${i}" style="--st:${ok?'var(--gn)':'var(--rd)'}"><span class="pos">${i+1}</span><span class="ep-mid"><span class="ep-show">${e.show} ${e.no}</span><span class="ep-t">${e.titles[CORE.S.pick[e.id]]}</span></span><span class="gap">${l.D}日<small>${ok?'準備完了':'要確認'}</small></span></button>`}};
+window.TPL={item:(e,i,on,k)=>{const l=left(e.date),ok=TPL.badge(e).includes('ok');return`<button class="ep${on?' on':''}" data-ep="${i}" style="--st:${ok?'var(--gn)':'var(--rd)'}"><span class="pos">${k+1}</span><span class="ep-mid"><span class="ep-show">${e.show} ${e.no}</span><span class="ep-t">${e.titles[CORE.S.pick[e.id]]}</span></span><span class="gap">${l.D}日<small>${ok?'準備完了':'要確認'}</small></span></button>`}};
 setInterval(()=>{const e=EPS[CORE.S.cur],l=left(e.date);document.getElementById('cd').textContent=(l.D?l.D+'日 ':'')+l.hms},1000);
 </script>
 <script src="../data.js"></script><script src="../core.js"></script><script src="../devbar.js"></script>

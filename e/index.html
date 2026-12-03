@@ -10,6 +10,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* 上の計器帯 */
 .strip{position:sticky;top:0;z-index:10;background:var(--pp);border-bottom:1px solid var(--ink)}
 .strip .in{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;align-items:stretch;gap:28px}
+.shows{max-width:1180px;margin:0 auto;padding:12px 28px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:relative;top:1px}
+.shows-w{border-bottom:1px solid var(--ink);background:#F1EDE4}
+.tab{flex:none;display:flex;align-items:baseline;gap:8px;padding:8px 14px 9px;border:1px solid var(--ln);border-bottom:0;border-radius:6px 6px 0 0;background:#E9E4D9;color:var(--mu);font-size:13px;white-space:nowrap}
+.tab:hover{color:var(--ink)}.tab.on{background:var(--pp);border-color:var(--ink);color:var(--ink);font-weight:700;padding-bottom:10px}
+.tab-c{font:500 13px var(--m)}.tab-w{font-size:12px;color:var(--red);font-weight:700}.tab-ok{font-size:12px;color:var(--gn)}
+.tab:disabled{cursor:default;opacity:.5}
 .brand{font:700 14px "Noto Sans JP";padding:14px 0;white-space:nowrap}
 .gauge{display:flex;gap:18px;align-items:center;font-size:13px;color:var(--mu);white-space:nowrap}.gauge b{font:500 15px var(--m);color:var(--ink);margin-left:4px}.gauge .r b{color:var(--red)}
 .tabs{display:flex;gap:0;margin-left:auto;overflow-x:auto;scrollbar-width:none}
@@ -58,6 +64,7 @@ h2{font:700 34px/1.45 var(--s);margin:10px 0 14px;letter-spacing:.01em}
 .ck-box{width:18px;height:18px;border:1.5px solid var(--ink)}.ck.on .ck-box{background:var(--ink);box-shadow:inset 0 0 0 3px #fff}.ck.on .ck-l{color:var(--mu);text-decoration:line-through}
 @media (max-width:980px){.page{display:flex;flex-direction:column;gap:0}article{display:contents}.side{position:static;order:1;margin-top:30px}.txh,[data-tx]{order:2}.gauge{display:none}}
 @media (max-width:760px){
+ .shows{padding:10px 16px 0}.tab{padding:7px 10px 8px}
  .strip .in{padding:0 0 0 16px;gap:12px}.brand{display:none}.tabs{margin-left:0}.ep{padding:14px 14px}.ep:first-child{border-left:0}.ep-show{display:inline;font-size:12px}
  .page{padding:22px 18px 130px}h2{font-size:24px}.lead{font-size:15px}
  .pl{position:fixed;left:0;right:0;bottom:0;z-index:20;border:0;border-top:1px solid var(--ink);padding:8px 16px calc(10px + env(safe-area-inset-bottom))}
@@ -66,7 +73,7 @@ h2{font:700 34px/1.45 var(--s);margin:10px 0 14px;letter-spacing:.01em}
  .para p{font-size:16px;line-height:2}.popi button{width:30px;height:28px}
 }
 </style></head><body>
-<header class="strip"><div class="in">
+<header class="strip"><div class="shows-w"><nav class="shows" data-tabs></nav></div><div class="in">
  <div class="brand">公開待ち音源コックピット</div>
  <div class="gauge"><span>公開待ち<b data-f="count"></b></span><span class="r">要確認<b data-f="todo"></b></span><span>準備完了<b data-f="readyn"></b></span></div>
  <nav class="tabs" data-list></nav>
