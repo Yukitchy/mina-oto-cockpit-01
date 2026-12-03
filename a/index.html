@@ -1,0 +1,116 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>案1 ダーク計器盤 | 公開待ち音源コックピット</title><meta name="theme-color" content="#0D1015">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+:root{--bg:#0D1015;--pn:#151A21;--ln:#252C36;--tx:#E7ECF2;--mu:#8592A3;--ac:#5CE1E6;--ok:#3DDC84;--ng:#FFB020;--m:"JetBrains Mono",monospace}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.6 "Noto Sans JP",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.app{display:grid;grid-template-columns:300px 1fr 440px;height:100vh}
+.col{overflow:auto;border-right:1px solid var(--ln)}
+.lbl{font:600 12px/1 var(--m);letter-spacing:.14em;color:var(--mu);text-transform:uppercase}
+/* 左: 一覧 */
+.side-h{padding:20px 20px 16px;border-bottom:1px solid var(--ln)}
+.side-h h1{margin:8px 0 0;font:700 17px/1.3 "Noto Sans JP"}
+.sum{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ln)}
+.sum div{padding:14px 20px}.sum div+div{border-left:1px solid var(--ln)}
+.sum b{display:block;font:700 30px/1 var(--m);margin-top:6px}.sum .n1 b{color:var(--ng)}.sum .n2 b{color:var(--ok)}
+.ep{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;width:100%;text-align:left;padding:14px 20px;border-bottom:1px solid var(--ln);position:relative}
+.ep.on{background:var(--pn)}.ep.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
+.ep-no{font:600 12px/1.6 var(--m);color:var(--mu);grid-row:1}.ep-show{font-size:12px;color:var(--mu);grid-row:1}
+.ep-t{grid-column:1/-1;font-weight:700;font-size:14px;line-height:1.45}
+.ep-d{font:12px var(--m);color:var(--mu)}.ep .bd{justify-self:end}
+.bd{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--m)}
+.bd::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.bd.ok{color:var(--ok)}.bd.ng{color:var(--ng)}
+/* 中央 */
+.main{padding:24px 28px 40px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.head h2{font:700 24px/1.35 "Noto Sans JP";margin:6px 0 0}
+.meta{display:flex;gap:24px;margin:14px 0 22px;font:13px var(--m);color:var(--mu)}.meta b{color:var(--tx);font-weight:600}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:18px 20px;margin-bottom:16px}
+.panel>.lbl{display:flex;justify-content:space-between;margin-bottom:14px}
+.wave{display:flex;align-items:center;gap:2px;height:72px;cursor:pointer}
+.wave i{flex:1;background:#36404D;border-radius:1px}.wave i.on{background:var(--ac)}.wave i.pm{background:var(--ng)!important}
+.tr{display:flex;align-items:center;gap:14px;margin-top:14px}
+.play{width:48px;height:48px;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center}
+.play::before{content:"";border-left:14px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.play.is-play::before{border:0;width:14px;height:16px;margin:0;background:linear-gradient(90deg,currentColor 35%,transparent 35% 65%,currentColor 65%)}
+.sk{font:600 13px var(--m);color:var(--mu);padding:8px}.sk:hover{color:var(--tx)}
+.clock{font:600 15px var(--m);margin-left:auto;white-space:nowrap}.clock span{color:var(--mu)}
+.spd{font:700 13px var(--m);border:1px solid var(--ln);border-radius:4px;padding:6px 10px}
+.gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.qc{text-align:center}.ring{--v:50%;width:84px;height:84px;margin:0 auto 8px;border-radius:50%;background:conic-gradient(from 225deg,var(--c) 0 calc(var(--v)*.75),#252C36 0 75%,transparent 0);display:grid;place-items:center;position:relative}
+.ring::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--pn)}
+.qc.ok{--c:var(--ok)}.qc.ng{--c:var(--ng)}
+.ring b{position:relative;z-index:1;font:700 17px/1 var(--m)}.ring small{display:block;font:500 12px var(--m);color:var(--mu);margin-top:3px}
+.qc-k{display:block;font-size:12px;color:var(--mu)}.qc-r{font:12px var(--m);color:var(--mu)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tt{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--ln);cursor:pointer}.tt:first-child{border-top:0}
+.tt input{display:none}.tt-k{font:600 12px/1.9 var(--m);color:var(--mu);width:44px;flex:none}.tt.on .tt-k{color:var(--ac)}.tt.on .tt-v{font-weight:700}
+.desc{margin:0;color:#C5CEDA}
+.ck{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}.ck input{display:none}
+.ck-box{width:20px;height:20px;border:1.5px solid var(--mu);border-radius:4px;display:grid;place-items:center}
+.ck.on .ck-box{background:var(--ok);border-color:var(--ok)}.ck.on .ck-box::after{content:"";width:5px;height:10px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+/* 右: 書き起こし */
+.txcol{border-right:0;display:flex;flex-direction:column}
+.tx-h{padding:20px 22px 14px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--bg);z-index:2}
+.tx-h .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px}
+.dirty{color:var(--ng)}
+.tx{padding:8px 22px 60px}
+.para{padding:14px 0 14px 14px;border-left:2px solid transparent;margin-left:-16px}
+.para.now{border-color:var(--ac);background:linear-gradient(90deg,#5CE1E612,transparent)}
+.para-h{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.para-t{font:600 12px var(--m);color:var(--ac)}.para-sp{font-size:12px;color:var(--mu)}
+.popi-add{margin-left:auto;font:600 12px var(--m);color:var(--mu);opacity:0;border:1px dashed var(--ln);border-radius:4px;padding:2px 8px}
+.para:hover .popi-add{opacity:1}
+.para p{margin:0;font-size:15px;line-height:1.9;color:#D5DCE5}
+.popi{display:inline-flex;align-items:center;gap:2px;vertical-align:2px;margin:0 6px 0 2px;background:var(--ng);color:var(--bg);border-radius:4px;padding:1px 2px 1px 8px;font:700 12px/1.6 var(--m)}
+.popi b{margin-right:4px}.popi button{width:24px;height:22px;border-radius:3px;font-weight:700}.popi button:hover,.popi button:focus-visible{background:#0D101526;outline:0}
+.back{display:none}
+@media (max-width:1180px){.app{grid-template-columns:260px 1fr}.txcol{grid-column:2}.app{height:auto}.col{overflow:visible}}
+@media (max-width:760px){
+ .app{display:flex;flex-direction:column}.col{border:0}body[data-view=detail] .main{display:contents}.main>*{margin-left:16px;margin-right:16px}.tr{gap:6px}
+ body[data-view=list] .main,body[data-view=list] .txcol{display:none}
+ body[data-view=detail] .side{display:none}
+ .back{display:block;text-align:left;font:600 13px var(--m);color:var(--ac);padding:16px 0 4px}
+ .head h2{font-size:20px}.meta{flex-wrap:wrap;gap:6px 16px}
+ .gauges{grid-template-columns:repeat(2,1fr);row-gap:18px}.grid2{grid-template-columns:1fr}
+ .player{position:sticky;top:0;z-index:5}
+ .tx-h{position:static;padding:16px}.tx{padding:0 16px 80px}.para{margin-left:-14px}
+ .popi-add{opacity:1}.popi button{width:30px;height:28px}
+}
+</style></head><body>
+<div class="app">
+ <aside class="col side">
+  <div class="side-h"><div class="lbl">On-air queue</div><h1>公開待ち音源コックピット</h1></div>
+  <div class="sum"><div class="n1"><span class="lbl">要確認</span><b data-f="todo"></b></div><div class="n2"><span class="lbl">準備完了</span><b data-f="readyn"></b></div></div>
+  <nav data-list></nav>
+ </aside>
+ <main class="col main">
+  <button class="back" data-back>← 一覧</button>
+  <div class="head"><div><div class="lbl"><span data-f="show"></span> <span data-f="no"></span></div><h2 data-f="title"></h2></div><div data-badge></div></div>
+  <div class="meta"><span>公開 <b data-f="date"></b></span><span>長さ <b data-f="dur"></b></span><span>確認 <b data-cknum></b></span></div>
+  <section class="panel player"><div class="lbl"><span>Player</span><span>オレンジ＝ポピ音</span></div>
+   <div class="wave" data-wave="96" data-bar></div>
+   <div class="tr"><button class="play" data-play></button><button class="sk" data-skip="-15">−15</button><button class="sk" data-skip="15">+15</button><button class="spd" data-speed></button><div class="clock"><span data-time></span> <span>/</span> <span data-f="dur"></span></div></div>
+  </section>
+  <section class="panel"><div class="lbl"><span>検品</span><span>自動計測</span></div><div class="gauges" data-qc></div></section>
+  <div class="grid2">
+   <section class="panel"><div class="lbl"><span>タイトル案</span></div><div data-titles></div></section>
+   <section class="panel"><div class="lbl"><span>確認チェック</span><span data-cknum></span></div><div data-checks></div></section>
+  </div>
+  <section class="panel"><div class="lbl"><span>概要文</span></div><p class="desc" data-f="desc"></p></section>
+ </main>
+ <section class="col txcol">
+  <div class="tx-h"><div class="lbl">Transcript</div><div class="row"><span>ポピ音 <b data-popi-count></b>か所</span><span data-popi-dirty></span></div></div>
+  <div class="tx" data-tx></div>
+ </section>
+</div>
+<script>
+const R={lufs:[-24,-10],tp:[-6,0],sil:[0,10],noise:[-80,-40]};
+window.TPL={qc:(e,q,ok)=>{const[a,b]=R[q[0]],v=Math.max(0,Math.min(100,(e.qc[q[0]]-a)/(b-a)*100));return`<div class="qc ${ok?'ok':'ng'}"><div class="ring" style="--v:${v}%"><b>${e.qc[q[0]]}<small>${q[2]}</small></b></div><span class="qc-k">${q[1]}</span><span class="qc-r">${q[4]}</span></div>`}};
+</script>
+<script src="../data.js"></script><script src="../core.js"></script><script src="../devbar.js"></script>
+</body></html>
